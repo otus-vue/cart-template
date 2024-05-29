@@ -1,15 +1,15 @@
 <template>
   <tr>
-    <td>{ item.id }</td>
-    <td>{ item.title }</td>
-    <td>{ item.price }</td>
+    <td>{{ item.id }}</td>
+    <td>{{ item.title }}</td>
+    <td>{{ item.price }}</td>
     <td>
-      <input type="number" />
-      0 в корзине
+      <input type="number" v-model.number="count" />
+      {{ inCart(item.id) }} в корзине
     </td>
-    <td>{ sum }</td>
+    <td>{{ sum }}</td>
     <td>
-      <button class="btn btn-primary">
+      <button class="btn btn-primary" @click="add">
         В корзину
       </button>
     </td>
@@ -17,4 +17,21 @@
 </template>
 
 <script setup>
+import { computed, ref } from "vue";
+import { useCartStore } from "@/stores/cart";
+
+const cart = useCartStore()
+
+const props = defineProps(['item'])
+
+const count = ref(0)
+
+const sum = computed(() => count.value * props.item.price)
+
+const inCart = cart.inCart
+
+function add() {
+  cart.addToCart(props.item.id, count.value)
+  count.value = 0
+}
 </script>

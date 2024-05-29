@@ -8,7 +8,10 @@
           </li>
           <li class="nav-item">
             <router-link to="/cart" class="nav-link"
-              >Корзина <span class="badge badge-info">0</span></router-link
+              >Корзина
+              <span class="badge badge-info">
+                {{ itemsInCart }} ({{ totalInCart }})
+              </span></router-link
             >
           </li>
         </ul>
@@ -18,4 +21,8 @@
 </template>
 
 <script setup>
+import { useCartStore } from "@/stores/cart";
+import { storeToRefs } from "pinia";
+
+const { itemsInCart, totalInCart } = storeToRefs(useCartStore())
 </script>
