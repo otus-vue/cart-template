@@ -13,18 +13,23 @@
         </tr>
       </thead>
       <tbody>
-        <Catalog-row></Catalog-row>
+        <Catalog-row v-for="item in items" :key="item.id"
+                     :item="item"></Catalog-row>
       </tbody>
     </table>
   </div>
 </template>
 
-<script>
+<script setup>
 import CatalogRow from "./CatalogRow.vue";
+import { computed, onBeforeMount } from "vue";
+import { useCatalogStore } from "@/stores/catalog";
 
-export default {
-  components: {
-    CatalogRow
-  }
-};
+const catalogStore = useCatalogStore()
+
+const items = computed(() => catalogStore.items)
+
+onBeforeMount(() => {
+  return catalogStore.loadCatalog()
+})
 </script>

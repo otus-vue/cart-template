@@ -8,7 +8,9 @@
           </li>
           <li class="nav-item">
             <router-link to="/cart" class="nav-link"
-              >Корзина <span class="badge badge-info">0</span></router-link
+              >Корзина <span class="badge badge-info">
+              {{ count }} @ {{ totalCount }}
+            </span></router-link
             >
           </li>
         </ul>
@@ -19,6 +21,13 @@
 
 <style lang="scss" scoped></style>
 
-<script>
-export default {};
+<script setup>
+import { computed } from "vue";
+import { useCartStore } from "@/stores/cart";
+
+
+const cartStore = useCartStore()
+
+const count = computed(() => cartStore.itemsCount)
+const totalCount = computed(() => cartStore.totalCount)
 </script>

@@ -13,20 +13,22 @@
         </tr>
       </thead>
       <tbody>
-        <Cart-row></Cart-row>
+        <Cart-row v-for="[id, count] in entries" :key="id" :id="id" :count="count"></Cart-row>
       </tbody>
     </table>
 
-    <h1 class="text-right">Сумма { totalSum }</h1>
+    <h1 class="text-right">Сумма {{ totalSum }}</h1>
   </div>
 </template>
 
-<script>
+<script setup>
 import CartRow from "./CartRow.vue";
+import { computed } from "vue";
+import { useCartStore } from "@/stores/cart";
 
-export default {
-  components: {
-    CartRow
-  }
-};
+const cartStore = useCartStore()
+
+const entries = computed(() => cartStore.cartEntries)
+
+const totalSum = computed(() => cartStore.totalSum)
 </script>
