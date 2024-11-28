@@ -13,20 +13,21 @@
         </tr>
       </thead>
       <tbody>
-        <Cart-row></Cart-row>
+        <Cart-row v-for="[itemId, count] in Object.entries(cart)"
+                  :key="itemId"
+                  :itemId="itemId"
+                  :count="count"></Cart-row>
       </tbody>
     </table>
 
-    <h1 class="text-right">Сумма { totalSum }</h1>
+    <h1 class="text-right">Сумма {{ totalSum }}</h1>
   </div>
 </template>
 
-<script>
+<script setup>
 import CartRow from "./CartRow.vue";
+import { storeToRefs } from "pinia";
+import { useCartStore } from "@/stores/cart";
 
-export default {
-  components: {
-    CartRow
-  }
-};
+const { cart, totalSum } = storeToRefs(useCartStore())
 </script>

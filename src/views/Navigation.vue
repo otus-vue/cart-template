@@ -8,8 +8,9 @@
           </li>
           <li class="nav-item">
             <router-link to="/cart" class="nav-link"
-              >Корзина <span class="badge badge-info">0</span></router-link
-            >
+              >Корзина
+              <span class="badge badge-info">{{ idsInCart }} @ {{ itemsInCart }}</span>
+            </router-link >
           </li>
         </ul>
       </div>
@@ -19,6 +20,9 @@
 
 <style lang="scss" scoped></style>
 
-<script>
-export default {};
+<script setup>
+import { storeToRefs } from "pinia";
+import { useCartStore } from "@/stores/cart";
+
+const { idsInCart, itemsInCart } = storeToRefs(useCartStore())
 </script>

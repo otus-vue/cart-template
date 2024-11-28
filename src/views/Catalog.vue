@@ -1,7 +1,8 @@
 <template>
   <div class="catalog">
     <h1>Catalog</h1>
-    <table class="table">
+    <h3 v-if="isLoading">Loading</h3>
+    <table v-else class="table">
       <thead>
         <tr>
           <th>Артикул</th>
@@ -13,18 +14,22 @@
         </tr>
       </thead>
       <tbody>
-        <Catalog-row></Catalog-row>
+        <Catalog-row v-for="item in catalog" :key="item.id" :item="item"></Catalog-row>
       </tbody>
     </table>
   </div>
 </template>
 
-<script>
+<script setup>
 import CatalogRow from "./CatalogRow.vue";
+import { storeToRefs } from "pinia";
+import { useCatalogStore } from "@/stores/catalog";
 
-export default {
-  components: {
-    CatalogRow
-  }
-};
+let catalogStore = useCatalogStore();
+const { catalog, isLoading } = storeToRefs(catalogStore)
+catalogStore.$subscribe((mutation, state) => {
+  console.log(mutation, state);
+})
+
+catalogStore.loadCatalog()
 </script>
