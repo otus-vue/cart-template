@@ -6,6 +6,6 @@ stages:
 
 vitest:
   stage: testing
-  scripts:
+  script:
     - npm ci
     - npm run test
