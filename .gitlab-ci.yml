@@ -25,5 +25,5 @@ deploy_to_prod:
     - chmod 400 "$SSH_PRIVATE_KEY"
     - ssh-add "$SSH_PRIVATE_KEY"
 
-    - ssh deploy@192.168.0.194 -o RemoteCommand="cd /home/deploy/apps/vuejs && git fetch origin master && git checkout master && git pull origin master"
+    - ssh deploy@192.168.0.194 -o RemoteCommand="cd /home/deploy/apps/vuejs && git fetch origin main && git checkout main && git pull origin main"
     - ssh deploy@192.168.0.194 -o RemoteCommand="bash /home/deploy/apps/vuejs/deploy.sh"
