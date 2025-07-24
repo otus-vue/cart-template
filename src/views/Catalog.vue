@@ -1,6 +1,6 @@
 <template>
   <div class="catalog">
-    <h1>Catalog</h1>
+    <h1>Catalog v2</h1>
     <h3 v-if="isLoading">Loading</h3>
     <table v-else class="table">
       <thead>
