@@ -1,0 +1,11 @@
+default:
+  image: node:22
+
+stages:
+  - testing
+
+vitest:
+  stage: testing
+  scripts:
+    - npm ci
+    - npm run test
