@@ -14,22 +14,21 @@
         </tr>
       </thead>
       <tbody>
-        <Catalog-row v-for="item in catalog" :key="item.id" :item="item"></Catalog-row>
+        <Catalog-row
+          v-for="item in catalog"
+          :key="item.id"
+          :item="item"
+        ></Catalog-row>
       </tbody>
     </table>
   </div>
 </template>
 
 <script setup>
-import CatalogRow from "./CatalogRow.vue";
 import { storeToRefs } from "pinia";
-import { useCatalogStore } from "@/stores/catalog";
+import { useCatalogStore } from "../stores/catalog";
+import CatalogRow from "./CatalogRow.vue";
 
 let catalogStore = useCatalogStore();
-const { catalog, isLoading } = storeToRefs(catalogStore)
-catalogStore.$subscribe((mutation, state) => {
-  console.log(mutation, state);
-})
-
-catalogStore.loadCatalog()
+const { catalog, isLoading } = storeToRefs(catalogStore);
 </script>

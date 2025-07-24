@@ -1,51 +1,58 @@
 import { defineStore } from "pinia";
-import { computed, reactive } from "vue";
+import { computed, reactive, watch } from "vue";
 import { useCatalogStore } from "@/stores/catalog";
 
-export const useCartStore = defineStore('cart', () => {
-    const catalog = useCatalogStore()
+export const useCartStore = defineStore("cart", () => {
+  const catalog = useCatalogStore();
 
-    const cart = reactive({}) // { id: count }
+  const cart = reactive(JSON.parse(localStorage.getItem("cart") || "{}")); // { id: count }
 
-    function addToCart(itemId, count) {
-        const countInCart = cart[itemId]
-        if (!countInCart) {
-            cart[itemId] = count
-        }
-        else {
-            cart[itemId] += count
-        }
+  function addToCart(itemId, count) {
+    const countInCart = cart[itemId];
+    if (!countInCart) {
+      cart[itemId] = count;
+    } else {
+      cart[itemId] += count;
     }
+  }
 
-    function setToCart(itemId, count) {
-        if (count <= 0)
-        {
-            delete cart[itemId];
-        } else {
-            cart[itemId] = count
-        }
+  function setToCart(itemId, count) {
+    if (count <= 0) {
+      delete cart[itemId];
+    } else {
+      cart[itemId] = count;
     }
+  }
 
-    const inCart = computed(() => (itemId) => {
-        const countInCart = cart[itemId]
-        return countInCart ?? 0
-    })
+  const inCart = computed(() => (itemId) => {
+    const countInCart = cart[itemId];
+    return countInCart ?? 0;
+  });
 
-    const itemsInCart =
-        computed(() =>
-            Object.values(cart).reduce((sum, count) => sum + count, 0))
+  const itemsInCart = computed(() =>
+    Object.values(cart).reduce((sum, count) => sum + count, 0)
+  );
 
-    const idsInCart =
-        computed(() =>
-            Object.keys(cart).length)
+  const idsInCart = computed(() => Object.keys(cart).length);
 
-    const totalSum = computed(() =>
-        Object.entries(cart)
-            .reduce((sum, [itemId, count]) => {
-                const price = catalog.getItemPriceById(itemId)
-                return sum + count * price
-            }, 0)
-    )
+  const totalSum = computed(() =>
+    Object.entries(cart).reduce((sum, [itemId, count]) => {
+      const price = catalog.getItemPriceById(itemId);
+      return sum + count * price;
+    }, 0)
+  );
 
-    return { cart, itemsInCart, idsInCart, addToCart, setToCart, inCart, totalSum }
-})
+  watch(cart, () => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  });
+
+  return {
+    cart,
+    itemsInCart,
+    idsInCart,
+    addToCart,
+    setToCart,
+    inCart,
+    totalSum,
+  };
+});
