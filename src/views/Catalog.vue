@@ -19,12 +19,6 @@
   </div>
 </template>
 
-<script>
-import CatalogRow from "./CatalogRow.vue";
-
-export default {
-  components: {
-    CatalogRow
-  }
-};
+<script setup>
+import CatalogRow from './CatalogRow.vue'
 </script>

@@ -9,13 +9,9 @@
     </td>
     <td>{ sum }</td>
     <td>
-      <button class="btn btn-primary">
-        В корзину
-      </button>
+      <button class="btn btn-primary">В корзину</button>
     </td>
   </tr>
 </template>
 
-<script>
-export default {};
-</script>
+<script setup></script>

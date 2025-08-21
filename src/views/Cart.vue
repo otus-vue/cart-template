@@ -21,12 +21,6 @@
   </div>
 </template>
 
-<script>
-import CartRow from "./CartRow.vue";
-
-export default {
-  components: {
-    CartRow
-  }
-};
+<script setup>
+import CartRow from './CartRow.vue'
 </script>

@@ -1,13 +1,25 @@
 <template>
-  <nav class="navbar navbar-expand-lg navbar-light bg-light" id="mainNav">
+  <nav
+    class="navbar navbar-expand-lg navbar-light bg-light"
+    id="mainNav"
+  >
     <div class="container">
-      <div class="collapse navbar-collapse" id="navbarResponsive">
+      <div
+        class="collapse navbar-collapse"
+        id="navbarResponsive"
+      >
         <ul class="navbar-nav ml-auto">
           <li class="nav-item">
-            <router-link to="/catalog" class="nav-link">Каталог</router-link>
+            <router-link
+              to="/catalog"
+              class="nav-link"
+              >Каталог</router-link
+            >
           </li>
           <li class="nav-item">
-            <router-link to="/cart" class="nav-link"
+            <router-link
+              to="/cart"
+              class="nav-link"
               >Корзина <span class="badge badge-info">0</span></router-link
             >
           </li>
@@ -17,8 +29,6 @@
   </nav>
 </template>
 
-<style lang="scss" scoped></style>
+<style scoped></style>
 
-<script>
-export default {};
-</script>
+<script setup></script>

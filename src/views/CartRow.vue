@@ -8,13 +8,9 @@
     </td>
     <td>{ sum }</td>
     <td>
-      <button class="btn btn-danger">
-        Удалить
-      </button>
+      <button class="btn btn-danger">Удалить</button>
     </td>
   </tr>
 </template>
 
-<script>
-export default {};
-</script>
+<script setup></script>
