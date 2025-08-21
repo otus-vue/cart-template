@@ -20,7 +20,10 @@
             <router-link
               to="/cart"
               class="nav-link"
-              >Корзина <span class="badge badge-info">0</span></router-link
+              >Корзина
+              <span class="badge badge-info"
+                >{{ itemIdCount }} @ {{ totalCount }}</span
+              ></router-link
             >
           </li>
         </ul>
@@ -29,6 +32,9 @@
   </nav>
 </template>
 
-<style scoped></style>
+<script setup>
+import { storeToRefs } from 'pinia'
+import { useCartStore } from '../stores/cart'
 
-<script setup></script>
+const { itemIdCount, totalCount } = storeToRefs(useCartStore())
+</script>
